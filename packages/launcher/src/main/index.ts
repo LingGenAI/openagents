@@ -166,18 +166,25 @@ function execFileAsync(
 }
 
 
-// The app was renamed from "OpenAgents Launcher" to "OpenAgents". Electron
-// derives userData from this name, so the old profile has to be moved across
-// BEFORE the name is set and before anything reads a path from it.
+// The app was renamed twice: "OpenAgents Launcher" → "OpenAgents" →
+// "Linggen Team". Electron derives userData from this name, so the old
+// profile has to be moved across BEFORE the name is set and before anything
+// reads a path from it.
 {
-  const result = migrateLegacyUserData(
+  const first = migrateLegacyUserData(
     app.getPath("appData"),
     "OpenAgents Launcher",
     "OpenAgents",
   )
-  if (result !== "skipped") slog(`userData migration: ${result}`)
+  if (first !== "skipped") slog(`userData migration: ${first}`)
+  const second = migrateLegacyUserData(
+    app.getPath("appData"),
+    "OpenAgents",
+    "Linggen Team",
+  )
+  if (second !== "skipped") slog(`userData migration: ${second}`)
 }
-app.setName("OpenAgents")
+app.setName("Linggen Team")
 
 // Before anything can spawn: a GUI process inherits a shell-less PATH, and the
 // core's installer builds its child env from ours. Without this, an agent whose
@@ -627,7 +634,7 @@ function createWindow(): void {
     minHeight: Math.min(600, workArea.height),
     width: Math.min(1200, workArea.width),
     height: Math.min(800, workArea.height),
-    title: "OpenAgents",
+    title: "Linggen Team",
     autoHideMenuBar: true,
     // The app draws its own top edge. The system title bar was a grey plate
     // above a themed app, repeating a name and icon the rail already shows —

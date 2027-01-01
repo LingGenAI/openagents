@@ -7,6 +7,7 @@ const fakes = vi.hoisted(() => ({
   bearer: vi.fn(),
   signOut: vi.fn(),
   show: vi.fn(),
+  setBounds: vi.fn(),
   hide: vi.fn(),
   hostSignOut: vi.fn(),
   whenCleared: vi.fn(),
@@ -42,7 +43,7 @@ vi.mock("./account", () => ({
 }))
 vi.mock("../workspace-host", () => ({
   WorkspaceHost: class {
-    show = fakes.show; hide = fakes.hide; isWorkspaceSender = fakes.isWorkspaceSender
+    show = fakes.show; setBounds = fakes.setBounds; hide = fakes.hide; isWorkspaceSender = fakes.isWorkspaceSender
     signOut = fakes.hostSignOut; whenCleared = fakes.whenCleared
     sendSession = fakes.sendSession; sendNotice = fakes.sendNotice
     currentSession = () => null
@@ -119,7 +120,22 @@ it("shows the latest workspace request even if an earlier refresh is slower", as
   await fakes.handlers.get("workspace-view:show")!({}, "latest", bounds)
   finish()
   await earlier
-  expect(fakes.show).toHaveBeenCalledExactlyOnceWith("latest", bounds, null, null, null)
+  expect(fakes.show).toHaveBeenCalledExactlyOnceWith("latest", bounds, null, null, null, null)
+})
+
+it("places the workspace view in DIP when the launcher page is zoomed", async () => {
+  // View → Zoom In leaves the renderer measuring CSS pixels that each cover
+  // more than one DIP. Passed through raw, the view would fill only part of
+  // the window and the workspace would be cut off.
+  const zoomed = { sender: { getZoomFactor: () => 1.44 } }
+  await fakes.handlers.get("workspace-view:show")!(zoomed, null, bounds)
+  expect(fakes.show).toHaveBeenCalledWith(null, {
+    x: 0, y: expect.closeTo(57.6), width: expect.closeTo(1440), height: expect.closeTo(1008),
+  }, null, null, null, null)
+  fakes.handlers.get("workspace-view:set-bounds")!(zoomed, bounds)
+  expect(fakes.setBounds).toHaveBeenCalledWith({
+    x: 0, y: expect.closeTo(57.6), width: expect.closeTo(1440), height: expect.closeTo(1008),
+  })
 })
 
 it("ends the page and wipes its storage however the account ends", () => {
