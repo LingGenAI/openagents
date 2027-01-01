@@ -12,6 +12,10 @@ ENV NEXT_PUBLIC_FIRST_PARTY_HOSTNAMES=${NEXT_PUBLIC_FIRST_PARTY_HOSTNAMES}
 # workspace token form instead of the openagents.org sign-in.
 ARG NEXT_PUBLIC_SELF_HOSTED=
 ENV NEXT_PUBLIC_SELF_HOSTED=${NEXT_PUBLIC_SELF_HOSTED}
+# 1 = show the local email+password sign-in (backend POST /v1/auth/register|login,
+# needs WORKSPACE_SESSION_SECRET on the server). Complements the token form.
+ARG NEXT_PUBLIC_LOCAL_ACCOUNTS=
+ENV NEXT_PUBLIC_LOCAL_ACCOUNTS=${NEXT_PUBLIC_LOCAL_ACCOUNTS}
 # Accounts on your own server (workspace/README.md, "Accounts"). A project id
 # turns sign-in on; the other three are needed for a project of your own.
 ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID=
@@ -28,9 +32,10 @@ ENV NEXT_PUBLIC_INLINE_LOGIN=${NEXT_PUBLIC_INLINE_LOGIN}
 ARG NEXT_PUBLIC_DOCS_URL=
 ENV NEXT_PUBLIC_DOCS_URL=${NEXT_PUBLIC_DOCS_URL}
 
-# Install dependencies
+# Install dependencies (CN mirror: npmmirror)
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN sed -i 's|https://registry.npmjs.org/|https://registry.npmmirror.com/|g' package-lock.json \
+    && npm ci --registry=https://registry.npmmirror.com
 
 # Copy application code
 COPY . .

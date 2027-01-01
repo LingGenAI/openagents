@@ -89,6 +89,15 @@ class Config:
     # CORS origins (comma-separated)
     CORS_ORIGINS: str = os.environ.get("CORS_ORIGINS", "*")
 
+    # CORS Private Network Access: a secure page (the desktop launcher's
+    # openagents:// bundle) calling this API on localhost sends a PNA
+    # preflight; without this the preflight is answered 400 and every fetch
+    # from the embedded front end fails. Only meaningful for a self-hosted
+    # server the desktop app talks to directly.
+    CORS_ALLOW_PRIVATE_NETWORK: bool = os.environ.get(
+        "CORS_ALLOW_PRIVATE_NETWORK", ""
+    ).lower() in ("true", "1", "yes")
+
     # File storage
     FILE_STORAGE_BACKEND: str = os.environ.get("FILE_STORAGE_BACKEND", "local")  # "local" or "s3"
     FILE_STORAGE_PATH: str = os.environ.get("FILE_STORAGE_PATH", "/tmp/openagents_files")

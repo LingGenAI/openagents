@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { AppNotReadyError, appSession, callApp, inMobileApp, onAppReady, type AppSession } from './app-host';
 import { desktopHost } from './desktop-host';
 import { workspaceApi } from './api';
-import { SELF_HOSTED, SELF_HOSTED_ACCOUNTS } from './deployment';
+import { SELF_HOSTED, SELF_HOSTED_ACCOUNTS, LOCAL_ACCOUNTS } from './deployment';
 import {
   clearWorkspaceSession, loadWorkspaceSession, renewWorkspaceSession, sessionNeedsRenewal, type WorkspaceSession,
 } from './workspace-session';
@@ -88,7 +88,10 @@ export function OpenAgentsAuthProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
-    const isDomain = SELF_HOSTED_ACCOUNTS || OPENAGENTS_HOSTNAMES.includes(hostname);
+    // LOCAL_ACCOUNTS: this server owns its sign-in (POST /v1/auth/login), so
+    // every address is a first-party login domain even without a Firebase
+    // project — the stored workspace session must restore here too.
+    const isDomain = SELF_HOSTED_ACCOUNTS || LOCAL_ACCOUNTS || OPENAGENTS_HOSTNAMES.includes(hostname);
     setIsOpenAgentsDomain(isDomain);
 
     // Inside the mobile app (one of its mini-apps): the app holds the sign-in and hands it over.

@@ -2,7 +2,7 @@
 
 import { SelfHostedEntry } from '@/components/self-hosted-entry';
 import { desktopHost, hintTabTitle } from '@/lib/desktop-host';
-import { SELF_HOSTED } from '@/lib/deployment';
+import { SELF_HOSTED, LOCAL_ACCOUNTS } from '@/lib/deployment';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
@@ -556,6 +556,7 @@ const LOGIN_BOUNCE_KEY = 'oa_login_bounce_at';
 
 function SignInGate({ signIn }: { signIn: () => Promise<void> }) {
   const t = useT();
+  const router = useRouter();
   const isLocal = SELF_HOSTED || (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || !!desktopHost()));
   const [showInline, setShowInline] = useState(false);
 
@@ -592,9 +593,16 @@ function SignInGate({ signIn }: { signIn: () => Promise<void> }) {
           {t('auth.signInBody')}
         </p>
       </div>
-      <BrutalBtn onClick={signIn} color="blue">
-        {desktopHost() ? t('auth.signInTitle') : t('workspaceGate.signInWithGoogle')}
-      </BrutalBtn>
+      {LOCAL_ACCOUNTS ? (
+        // This server owns its accounts: the email+password form on /login.
+        <BrutalBtn onClick={() => router.push('/login')} color="blue">
+          {t('localAuth.signInTitle')}
+        </BrutalBtn>
+      ) : (
+        <BrutalBtn onClick={signIn} color="blue">
+          {desktopHost() ? t('auth.signInTitle') : t('workspaceGate.signInWithGoogle')}
+        </BrutalBtn>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { accountApiBase, apiBase, webBase } from "./endpoints"
+import { accountApiBase, apiBase, webBase, DEFAULT_API_BASE } from "./endpoints"
 import { authFetch } from "./http"
 import { registrationPasswordError } from "../../shared/account-registration"
 import {
@@ -304,6 +304,23 @@ export class AccountManager {
     if (passwordError) throw new Error(passwordError)
     this.cancelSignIn()
 
+    // A self-hosted server that owns its accounts registers on the workspace
+    // endpoint itself and answers with a session directly. NO_ACCOUNT_SERVICE
+    // falls through to the hosted signup below.
+    if (this._localAccountsConfigured()) {
+      try {
+        const session = await this._localAccountSession("register", {
+          email: normalizedEmail,
+          password,
+          display_name: displayName?.trim() || undefined,
+        })
+        this._set(session)
+        return toAccountInfo(session)
+      } catch (err) {
+        if ((err as Error)?.message !== NO_ACCOUNT_SERVICE) throw err
+      }
+    }
+
     const res = await authFetch(`${accountApiBase()}/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -347,10 +364,68 @@ export class AccountManager {
     password: string,
     captcha?: CaptchaPass,
   ): Promise<AccountSession> {
+    // A self-hosted workspace that owns its accounts serves POST /v1/auth/login
+    // on the workspace endpoint itself and answers with a session directly.
+    // NO_ACCOUNT_SERVICE (endpoint absent/disabled) falls through to the
+    // hosted account service below, exactly as before.
+    if (this._localAccountsConfigured()) {
+      try {
+        return await this._localAccountSession("login", { email, password })
+      } catch (err) {
+        if ((err as Error)?.message !== NO_ACCOUNT_SERVICE) throw err
+      }
+    }
     const handoff = await this._handoffToken(
       await this._accountToken(email, password, captcha),
     )
     return this._redeem(handoff)
+  }
+
+  /**
+   * Whether the configured workspace endpoint is a self-hosted server (not
+   * the hosted default). Such a server may own its accounts (the
+   * open-source backend's POST /v1/auth/register|login); the hosted default
+   * keeps the hosted account service, untouched.
+   */
+  private _localAccountsConfigured(): boolean {
+    const configured = this._deps.endpoint()
+    return !!configured && apiBase(configured) !== DEFAULT_API_BASE
+  }
+
+  /**
+   * Email+password against the self-hosted server's own account endpoints.
+   *
+   * `path` is "login" or "register"; both answer with the same session
+   * payload the hosted /v1/auth/session does. Response codes map onto the
+   * codes the sign-in form already words; 404/405/503 mean "this server does
+   * not serve local accounts (or sessions are disabled)" and surface as
+   * NO_ACCOUNT_SERVICE so the caller can fall back to the hosted path.
+   */
+  private async _localAccountSession(
+    path: "login" | "register",
+    body: { email: string; password: string; display_name?: string },
+  ): Promise<AccountSession> {
+    const res = await authFetch(
+      `${apiBase(this._deps.endpoint())}/v1/auth/${path}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      },
+    )
+    const json = (await res.json().catch(() => null)) as {
+      data?: SessionPayload
+      message?: string
+    } | null
+    if (res.status === 404 || res.status === 405 || res.status === 503)
+      throw new Error(NO_ACCOUNT_SERVICE)
+    if (res.status === 401) throw new Error(BAD_CREDENTIALS)
+    if (res.status === 409) throw new Error("SIGN_UP_EMAIL_EXISTS")
+    if (res.status === 422 || res.status === 400) throw new Error("SIGN_UP_WEAK_PASSWORD")
+    if (res.status === 429) throw new Error(TOO_MANY_ATTEMPTS)
+    if (!res.ok || !json?.data?.session_token)
+      throw new Error(json?.message || `HTTP ${res.status}`)
+    return sessionFrom(json.data)
   }
 
   /** POST /v1/auth/login — the call the website's own sign-in form makes. */

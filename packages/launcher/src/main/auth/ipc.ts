@@ -143,6 +143,17 @@ export function registerAccountIpc(deps: AccountIpcDeps): AccountManager {
   // The renderer owns the layout and tells main which rectangle of it the
   // workspace fills; main owns the page. See workspace-host.ts.
 
+  // The renderer measures in CSS pixels; a WebContentsView is placed in DIP.
+  // The launcher page can be zoomed (View → Zoom In), and then one CSS pixel
+  // covers more than one DIP — taking the numbers as they come shrinks the
+  // workspace into the top-left of the window, cutting off the rest of the
+  // page. Scale by the sender's zoom so the view covers what was measured.
+  const dipBounds = (event: { sender: Electron.WebContents }, bounds: ViewBounds): ViewBounds => {
+    const zoom = typeof event.sender?.getZoomFactor === "function" ? event.sender.getZoomFactor() : 1
+    if (!Number.isFinite(zoom) || zoom === 1) return bounds
+    return { x: bounds.x * zoom, y: bounds.y * zoom, width: bounds.width * zoom, height: bounds.height * zoom }
+  }
+
   ipcMain.handle(
     "workspace-view:show",
     async (
@@ -165,14 +176,14 @@ export function registerAccountIpc(deps: AccountIpcDeps): AccountManager {
       // Switching to local tools or signing out during refresh cancels this
       // request, so a delayed result cannot put a native view over that page.
       if (request !== viewRequest) return
-      host.show(target === null ? null : String(target || ""), bounds, token ?? null,
+      host.show(target === null ? null : String(target || ""), dipBounds(_e, bounds), token ?? null,
         typeof sessionId === "string" && sessionId.length <= 200 ? sessionId : null,
         typeof title === "string" && title ? title.slice(0, 200) : null,
         typeof importAgent === "string" && importAgent.length <= 200 ? importAgent : null)
     },
   )
   ipcMain.handle("workspace-view:set-bounds", (_e, bounds: ViewBounds) =>
-    host.setBounds(bounds),
+    host.setBounds(dipBounds(_e, bounds)),
   )
   ipcMain.handle("workspace-view:hide", () => {
     viewRequest++

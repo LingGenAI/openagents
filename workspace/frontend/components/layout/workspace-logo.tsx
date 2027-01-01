@@ -27,9 +27,9 @@ export function WorkspaceLogo({ workspace, size = 20, className }: {
     );
   }
   return (
-    <>
-      <Image src="/logo-black.png" alt="" width={size} height={size} data-workspace-logo="default" className={cn('size-full object-contain dark:hidden', className)} />
-      <Image src="/logo-white.png" alt="" width={size} height={size} className={cn('hidden size-full object-contain dark:block', className)} />
-    </>
+    // The default mark is the brand tile: full-bleed and legible at the small
+    // sizes the sidebar and the list rows use (a mono mark read as too small
+    // at 20px). Rounded like a custom workspace logo would be.
+    <Image src="/logo-icon.png" alt="" width={size} height={size} data-workspace-logo="default" className={cn('size-full rounded-[22%] object-cover', className)} />
   );
 }

@@ -77,8 +77,8 @@
   },
   "build": {
     "appId": "com.openagents.launcher",
-    "productName": "OpenAgents",
-    "artifactName": "OpenAgents-${version}-${os}-${arch}.${ext}",
+    "productName": "Linggen Team",
+    "artifactName": "LinggenTeam-${version}-${os}-${arch}.${ext}",
     "files": [
       "out/**/*",
       "package.json",
