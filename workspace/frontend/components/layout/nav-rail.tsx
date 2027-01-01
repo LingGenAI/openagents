@@ -149,10 +149,10 @@ export function NavRail() {
           )}
         >
           <span
-            className="flex size-5 shrink-0 items-center justify-center overflow-hidden"
+            className="flex size-8 shrink-0 items-center justify-center overflow-hidden"
             title={workspaceLabel}
           >
-            <WorkspaceLogo workspace={workspace} />
+            <WorkspaceLogo workspace={workspace} size={32} />
           </span>
 
           {showLabels && (
