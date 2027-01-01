@@ -13,12 +13,39 @@ export const SELF_HOSTED = process.env.NEXT_PUBLIC_SELF_HOSTED === '1';
 export const SELF_HOSTED_ACCOUNTS =
   SELF_HOSTED && Boolean((process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '').trim());
 
+const HOSTED_API = 'https://workspace-endpoint.openagents.org';
+
 /**
- * Local email+password accounts on your own server (NEXT_PUBLIC_LOCAL_ACCOUNTS=1,
- * build-time). The backend's POST /v1/auth/register|login own the account and
- * mint a workspace session — the Google-free path a self-hosted deployment
- * without a Firebase project needs. On, the sign-in page shows the
- * email+password form alongside whatever else is available.
+ * The API base this page talks to, when something has already said which one
+ * that is. In the desktop bundle `__OA_API_URL__` is assigned by the launcher's
+ * preload before the first script (vite.config.ts maps NEXT_PUBLIC_API_URL
+ * onto it), so a self-hosted endpoint is a runtime setting there, not a
+ * rebuild. Undefined on the web build.
+ */
+function injectedApiBase(): string | null {
+  try {
+    const v = (globalThis as { __OA_API_URL__?: unknown }).__OA_API_URL__;
+    return typeof v === 'string' && v ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Local email+password accounts on your own server (backend POST
+ * /v1/auth/register|login, needs WORKSPACE_SESSION_SECRET there). On, the
+ * sign-in page shows the email+password form alongside whatever else is
+ * available.
+ *
+ * Web build: NEXT_PUBLIC_LOCAL_ACCOUNTS=1 (the self-hosted compose files).
+ * Desktop bundle: the same signal the API base uses — an injected
+ * `__OA_API_URL__` pointing anywhere other than the hosted default means this
+ * launcher is pointed at a server that owns its accounts, so the form
+ * follows it at run time with no rebuild.
  */
 export const LOCAL_ACCOUNTS =
-  process.env.NEXT_PUBLIC_LOCAL_ACCOUNTS === '1';
+  process.env.NEXT_PUBLIC_LOCAL_ACCOUNTS === '1' ||
+  (() => {
+    const api = injectedApiBase();
+    return api !== null && !api.replace(/\/+$/, '').startsWith(HOSTED_API);
+  })();
