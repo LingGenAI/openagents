@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { resolveWorkspaceToken } from '@/lib/workspace-token';
 import { setWorkspaceCookie } from '@/lib/workspace-cookie';
+import { LOCAL_ACCOUNTS } from '@/lib/deployment';
 
 /** `expired`: a saved token the workspace no longer accepts (already forgotten). */
 export type WorkspaceGateError = 'invalid' | 'unavailable' | 'expired';
@@ -55,6 +56,15 @@ export function WorkspaceAccessGate({ error: initialError = null, onOpened }: {
         {error && <p role="alert" className="text-sm text-destructive">{t(ERROR_MESSAGES[error])}</p>}
         <Button type="submit" disabled={busy || !token.trim()}>{t(busy ? 'workspaceGate.opening' : 'workspaceGate.openWorkspace')}</Button>
       </form>
+      {LOCAL_ACCOUNTS && (
+        <button
+          type="button"
+          className="text-sm text-muted-foreground underline-offset-2 hover:underline"
+          onClick={() => router.push('/login')}
+        >
+          {t('localAuth.gatePrompt')}
+        </button>
+      )}
     </div>
   );
 }

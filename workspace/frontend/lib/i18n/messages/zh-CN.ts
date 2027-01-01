@@ -2120,6 +2120,21 @@ export const messages: Messages = {
     renderUnavailable: '此网页暂时无法在这里显示，请下载后查看。',
   },
 
+  localAuth: {
+    signInTitle: '登录',
+    signUpTitle: '创建账号',
+    email: '邮箱',
+    password: '密码',
+    displayName: '昵称（可选）',
+    logIn: '登录',
+    signUp: '注册',
+    busy: '请稍候…',
+    noAccount: '还没有账号？注册一个',
+    hasAccount: '已有账号？去登录',
+    gatePrompt: '使用邮箱账号登录',
+    failed: '登录失败，请重试。',
+  },
+
   workspaceGate: {
     openWorkspace: '打开工作区',
     opening: '正在打开工作区…',

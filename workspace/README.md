@@ -44,7 +44,39 @@ The Docker builds set `NEXT_PUBLIC_SELF_HOSTED=1`, so the web app never sends an
 
 ## Accounts
 
-With accounts on, `/` asks people to sign in with Google. Each person gets their own workspaces, a name on their messages, private threads, and member roles and invitations. Sign-in is handled by [Firebase Authentication](https://firebase.google.com/docs/auth), which is free at this scale.
+There are two ways to add accounts to your own server: **email + password** (local accounts, no external provider — recommended when your server, or the people using it, cannot reach Google) and **Google via Firebase** (next section). Both give the same result: each person gets their own workspaces, a name on their messages, private threads, and member roles and invitations.
+
+### Email + password (local accounts)
+
+No external provider and no network access to Google: the server owns the accounts itself. `POST /v1/auth/register` stores a scrypt password hash on the `users` row; `POST /v1/auth/login` verifies it and mints a workspace session JWT, which the rest of the API already accepts as an identity bearer. The frontend shows a sign-in/sign-up form on `/login` (build with `NEXT_PUBLIC_LOCAL_ACCOUNTS=1`).
+
+1. Set a session-signing secret in `workspace/.env` (or your compose override):
+
+   ```bash
+   # openssl rand -base64 48
+   WORKSPACE_SESSION_SECRET=...
+   ```
+
+2. Build the web app with the local sign-in form:
+
+   ```bash
+   # docker-compose.override.yml, under the frontend build args:
+   NEXT_PUBLIC_LOCAL_ACCOUNTS=1
+   ```
+
+3. `docker compose up -d --build`, then open `/` and choose **使用邮箱账号登录 / Sign in with your email account**.
+
+Things to know:
+
+- Registering provisions a first workspace automatically; `/` then works exactly as it does for provider sign-ins (workspace picker, private threads, roles, invites).
+- There is no email verification: a local account is whoever typed the address. Run it on a private network, or front it with your own SSO if that matters.
+- A row that already signs in with Google/Apple refuses to set a local password, so a password can never take over a provider-owned address. An invited-but-never-signed-in row may claim its address by setting one.
+- Sessions last `WORKSPACE_SESSION_TTL_DAYS` (default 30) and renew automatically while in use; a session older than `WORKSPACE_SESSION_MAX_AGE_DAYS` (default 90) requires signing in again.
+- Unset `WORKSPACE_SESSION_SECRET` = the endpoints answer 503 and the form is not shown.
+
+### Google via Firebase
+
+With accounts on, `/` asks people to sign in with Google. Sign-in is handled by [Firebase Authentication](https://firebase.google.com/docs/auth), which is free at this scale.
 
 Set up your own Firebase project for any server other people use. It takes about ten minutes:
 

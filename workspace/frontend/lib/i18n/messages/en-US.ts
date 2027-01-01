@@ -2151,6 +2151,21 @@ export const messages = {
     renderUnavailable: 'This web page can’t be shown here yet. Download it to open.',
   },
 
+  localAuth: {
+    signInTitle: 'Sign in',
+    signUpTitle: 'Create an account',
+    email: 'Email',
+    password: 'Password',
+    displayName: 'Display name (optional)',
+    logIn: 'Sign in',
+    signUp: 'Sign up',
+    busy: 'Working…',
+    noAccount: 'No account yet? Create one',
+    hasAccount: 'Already have an account? Sign in',
+    gatePrompt: 'Sign in with your email account',
+    failed: 'Sign-in failed. Please try again.',
+  },
+
   workspaceGate: {
     openWorkspace: 'Open workspace',
     opening: 'Opening workspace…',
