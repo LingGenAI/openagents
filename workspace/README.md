@@ -66,6 +66,16 @@ No external provider and no network access to Google: the server owns the accoun
 
 3. `docker compose up -d --build`, then open `/` and choose **使用邮箱账号登录 / Sign in with your email account**.
 
+**Using the desktop app against this server?** Add the embedded workspace's own origin to the backend's CORS allowlist, and allow the private-network preflight Chromium sends from that secure page to your localhost API, so the bundled front end inside the launcher can call the API directly:
+
+```bash
+# workspace/.env or the backend environment
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,openagents://workspace
+CORS_ALLOW_PRIVATE_NETWORK=1
+```
+
+Then set the launcher's Settings → workspace endpoint to your API address (`http://localhost:18000` in the compose example). The in-app email+password form signs in against this server's accounts (the previous section), and the launcher skips its hosted-CORS bridge for a non-default endpoint — the requests pass as the origin you allowlisted.
+
 Things to know:
 
 - Registering provisions a first workspace automatically; `/` then works exactly as it does for provider sign-ins (workspace picker, private threads, roles, invites).

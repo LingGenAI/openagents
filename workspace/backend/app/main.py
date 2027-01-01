@@ -523,6 +523,10 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # Private Network Access: the desktop app's embedded front end is a secure
+    # page (openagents://) calling this API on localhost, which Chromium
+    # gates behind a PNA preflight. See config.CORS_ALLOW_PRIVATE_NETWORK.
+    allow_private_network=config.CORS_ALLOW_PRIVATE_NETWORK,
     # A download started before the file list has the file falls back to the
     # name the files endpoint sends; cross-origin, the browser hides it unless
     # it is exposed.

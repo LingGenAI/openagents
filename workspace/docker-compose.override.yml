@@ -6,6 +6,10 @@ services:
       # 签发本地登录会话 JWT（/v1/auth/login、/v1/auth/register）所需密钥。
       # 值放 workspace/.env（git 忽略）：WORKSPACE_SESSION_SECRET=...
       WORKSPACE_SESSION_SECRET: ${WORKSPACE_SESSION_SECRET:-}
+      # 桌面 app 内嵌 workspace 前端跑在 openagents://workspace 自定义源上，
+      # API 跨源调用需要放行该 origin + 私有网络访问预检（README "Desktop app"）
+      CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000,openagents://workspace"
+      CORS_ALLOW_PRIVATE_NETWORK: "1"
   frontend:
     build:
       context: ./frontend

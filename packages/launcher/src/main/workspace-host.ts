@@ -1,7 +1,7 @@
 import { app, session as electronSession } from "electron"
 import type { BrowserWindow, WebContentsView } from "electron"
 
-import { apiBase, webBase } from "./auth/endpoints"
+import { apiBase, webBase, DEFAULT_API_BASE } from "./auth/endpoints"
 import {
   allowBundleApiAccess,
   bundleExists,
@@ -131,7 +131,17 @@ export class WorkspaceHost implements BundlePages {
   constructor(private _deps: WorkspaceHostDeps) {
     // The bundle's origin is not one the API's CORS allowlist knows; this is
     // what lets it call the API at all. Set up once, before any view exists.
-    allowBundleApiAccess(apiBase(_deps.endpoint()), webBase(_deps.endpoint()))
+    //
+    // Hosted default only: on that deployment the bridge rewrites the bundle's
+    // origin to the web origin the server already trusts. A self-hosted
+    // endpoint is the case the bridge's own note anticipates — the deployment
+    // lists the bundle's origin (openagents://workspace) in CORS_ORIGINS and
+    // the requests pass as themselves; rewriting them to the API's own origin
+    // would send one that server does not trust, and the bridge's URL pattern
+    // would not match a host:port endpoint either.
+    if (apiBase(_deps.endpoint()) === DEFAULT_API_BASE) {
+      allowBundleApiAccess(apiBase(_deps.endpoint()), webBase(_deps.endpoint()))
+    }
   }
 
   private get _entries(): ViewEntry[] {
