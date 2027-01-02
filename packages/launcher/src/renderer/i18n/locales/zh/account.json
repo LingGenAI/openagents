@@ -34,7 +34,7 @@
   },
   "externalOpened": "已在浏览器中打开登录页，请在那里完成后返回。",
   "signInPage": {
-    "title": "登录 OpenAgents",
+    "title": "登录 LinggenAI Teams",
     "subtitle": "使用账号访问你的工作区。",
     "email": "邮箱",
     "emailPlaceholder": "you@example.com",
@@ -51,7 +51,7 @@
     "title": "让你的团队和智能体，在一个工作区协作。",
     "description": "从对话开始，推进实际工作。在电脑、网页或手机上随时继续。",
     "back": "返回",
-    "previewLabel": "OpenAgents 工作区，展示导航、话题列表，以及与 Claude 和 Codex 的对话",
+    "previewLabel": "LinggenAI Teams 工作区，展示导航、话题列表，以及与 Claude 和 Codex 的对话",
     "previewCaption": "工作区预览 · 示例内容",
     "continueWithBrowser": "使用 Google、GitHub 或 Apple 继续",
     "browserHint": "在浏览器中完成；网页端已登录的话会直接进入。",
@@ -61,9 +61,9 @@
     "joinWithCode": "直接加入工作区"
   },
   "workspaceLoadFailed": "无法打开工作区，请重试。",
-  "workspaceBundleMissing": "此安装包缺少工作区组件，请重新安装 OpenAgents。",
+  "workspaceBundleMissing": "此安装包缺少工作区组件，请重新安装 LinggenAI Teams。",
   "signUpPage": {
-    "title": "创建 OpenAgents 账号",
+    "title": "创建 LinggenAI Teams 账号",
     "subtitle": "一个账号，在应用和网页中访问你的工作区。",
     "name": "姓名（选填）",
     "confirmPassword": "确认密码",

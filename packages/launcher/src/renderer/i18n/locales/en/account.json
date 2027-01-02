@@ -34,7 +34,7 @@
   },
   "externalOpened": "Sign-in opened in your browser — finish it there and come back.",
   "signInPage": {
-    "title": "Sign in to OpenAgents",
+    "title": "Sign in to LinggenAI Teams",
     "subtitle": "Use your account to reach your workspaces.",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
@@ -51,7 +51,7 @@
     "title": "Your team and your agents, working together in one workspace.",
     "description": "Turn a conversation into work that moves forward. Pick it up here, on the web, or from your phone.",
     "back": "Back",
-    "previewLabel": "OpenAgents Workspace showing navigation, threads, and a conversation with Claude and Codex",
+    "previewLabel": "LinggenAI Teams Workspace showing navigation, threads, and a conversation with Claude and Codex",
     "previewCaption": "Workspace preview · Sample content",
     "continueWithBrowser": "Continue with Google, GitHub, or Apple",
     "browserHint": "Finishes in your browser. Already signed in on the web? You'll go straight in.",
@@ -61,9 +61,9 @@
     "joinWithCode": "Join a workspace directly"
   },
   "workspaceLoadFailed": "Unable to open Workspace. Please try again.",
-  "workspaceBundleMissing": "This installation is missing the Workspace component. Please reinstall OpenAgents.",
+  "workspaceBundleMissing": "This installation is missing the Workspace component. Please reinstall LinggenAI Teams.",
   "signUpPage": {
-    "title": "Create your OpenAgents account",
+    "title": "Create your LinggenAI Teams account",
     "subtitle": "One account for your workspaces, here and on the web.",
     "name": "Name (optional)",
     "confirmPassword": "Confirm password",

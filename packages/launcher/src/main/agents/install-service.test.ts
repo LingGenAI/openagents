@@ -725,6 +725,6 @@ describe("a CLI that is found but does not start", () => {
     })
     const old = await service({}).svc.repairAgentTypeStreaming("codex", () => {})
     expect(old.success).toBe(false)
-    expect(old.error).toMatch(/Update OpenAgents/)
+    expect(old.error).toMatch(/Update LinggenAI Teams/)
   })
 })

@@ -227,7 +227,7 @@ export class InstallService {
       ) => Promise<{ version?: string | null }>
     }
     if (typeof installer?.repairStreaming !== "function") {
-      const error = `This OpenAgents core cannot reinstall ${agentType}. Update OpenAgents, then try again.`
+      const error = `This LinggenAI Teams core cannot reinstall ${agentType}. Update LinggenAI Teams, then try again.`
       onData(`${error}\n`)
       return { success: false, version: null, error }
     }
