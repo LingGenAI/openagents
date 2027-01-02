@@ -2078,7 +2078,7 @@ function Scene7_Outro({ localMs }: { localMs: number }) {
     <div className="h-full relative overflow-hidden" style={{ background: HERO_WASH }}>
       <div className="h-full flex flex-col items-center justify-center">
         <Stamp show={localMs >= 150}>
-          <img src="/images/oa-logo-black.png" alt="OpenAgents" className="w-16 h-16 mb-6"
+          <img src="/images/oa-logo-black.png" alt="Linggen Team" className="w-16 h-16 mb-6"
             style={{ animation: localMs >= 150 ? `logo-in 0.8s ${EASE} backwards` : undefined }} />
         </Stamp>
         <Stamp show={localMs >= 320}>

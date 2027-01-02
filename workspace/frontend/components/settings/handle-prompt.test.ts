@@ -41,11 +41,11 @@ it('accepts the suggested handle in one click', async () => {
   api.saveAccountPublicProfile.mockResolvedValue(profile({ handle: 'maya-chen', promptHandle: false }));
   await act(async () => root.render(createElement(HandlePrompt)));
   await flush();
-  expect(document.body.textContent).toContain('Choose your OpenAgents handle');
+  expect(document.body.textContent).toContain('Choose your Linggen Team handle');
   await act(async () => button('Use @maya-chen')!.click());
   await flush();
   expect(api.saveAccountPublicProfile).toHaveBeenCalledWith('token', { handle: 'maya-chen' });
-  expect(document.body.textContent).not.toContain('Choose your OpenAgents handle');
+  expect(document.body.textContent).not.toContain('Choose your Linggen Team handle');
 });
 
 it('records Not now for the account and closes', async () => {
@@ -57,14 +57,14 @@ it('records Not now for the account and closes', async () => {
   await flush();
   expect(api.dismissHandlePrompt).toHaveBeenCalledWith('token');
   expect(api.saveAccountPublicProfile).not.toHaveBeenCalled();
-  expect(document.body.textContent).not.toContain('Choose your OpenAgents handle');
+  expect(document.body.textContent).not.toContain('Choose your Linggen Team handle');
 });
 
 it('stays closed for accounts that have a handle or already said Not now', async () => {
   api.getAccountPublicProfile.mockResolvedValue(profile({ handle: 'maya-chen', promptHandle: false }));
   await act(async () => root.render(createElement(HandlePrompt)));
   await flush();
-  expect(document.body.textContent).not.toContain('Choose your OpenAgents handle');
+  expect(document.body.textContent).not.toContain('Choose your Linggen Team handle');
 });
 
 it('waits for setup and for the workspace tour before asking', async () => {
@@ -77,5 +77,5 @@ it('waits for setup and for the workspace tour before asking', async () => {
   await act(async () => markWorkspaceTourSeen());
   await flush();
   expect(api.getAccountPublicProfile).toHaveBeenCalledTimes(1);
-  expect(document.body.textContent).toContain('Choose your OpenAgents handle');
+  expect(document.body.textContent).toContain('Choose your Linggen Team handle');
 });
