@@ -136,7 +136,7 @@ it('gives instructions to paste into Claude Code or Codex, with the code in the 
   await act(async () => button('From your agent').click());
   expect(isOn(button('From your agent'))).toBe(true);
   const text = container.querySelector('pre')?.textContent || '';
-  expect(text).toContain('Connect yourself to my Linggen Team workspace.');
+  expect(text).toContain('Connect yourself to my LinggenAI Teams workspace.');
   expect(text).toContain('npx -y @openagents-org/agent-launcher@latest join TEST-CODE');
   await act(async () => button('Copy instructions').click());
   expect(copy).toHaveBeenCalledWith(text);

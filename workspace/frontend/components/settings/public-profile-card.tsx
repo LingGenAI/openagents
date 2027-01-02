@@ -82,7 +82,7 @@ export function PublicProfileCard({ idToken, displayName }: { idToken: string; d
       : 'Your handle is permanent.';
 
   return (
-    <SettingsCard title="Public profile" description="Your profile page on Linggen Team shows your display name, uploaded photo, handle and bio. Teammates still see your display name in workspaces.">
+    <SettingsCard title="Public profile" description="Your profile page on LinggenAI Teams shows your display name, uploaded photo, handle and bio. Teammates still see your display name in workspaces.">
       {profile ? (
         <div className="flex max-w-md flex-col gap-3">
           {url && (

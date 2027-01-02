@@ -87,12 +87,12 @@ function DesktopAuth() {
       <div className="flex flex-col items-center gap-5">
         <img
           src="/logo-icon.png"
-          alt="Linggen Team"
+          alt="LinggenAI Teams"
           className={`size-16 dark:hidden ${phase === 'working' ? 'animate-[pulse_2s_ease-in-out_infinite]' : ''}`}
         />
         <img
           src="/logo-white.png"
-          alt="Linggen Team"
+          alt="LinggenAI Teams"
           className={`size-16 hidden dark:block ${phase === 'working' ? 'animate-[pulse_2s_ease-in-out_infinite]' : ''}`}
         />
         {phase === 'done' ? (

@@ -6,7 +6,7 @@ import logoLight from "@renderer/assets/brand/openagents-logo-light.png"
 import logoDark from "@renderer/assets/brand/openagents-logo-dark.png"
 
 /**
- * The full Linggen Team wordmark — colour mark plus lettering — on a
+ * The full LinggenAI Teams wordmark — colour mark plus lettering — on a
  * transparent ground. One component so the title bar and the welcome page
  * cannot drift onto different artwork. The dark cut sets the lettering in
  * white; both keep the brand gradient.
@@ -23,7 +23,7 @@ export function BrandWordmark({
       src={theme === "dark" ? logoDark : logoLight}
       width={936}
       height={153}
-      alt="Linggen Team"
+      alt="LinggenAI Teams"
       draggable={false}
       className={cn("block w-auto shrink-0 select-none", className)}
     />

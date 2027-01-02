@@ -4,7 +4,7 @@ import { useThemeStore } from "@renderer/store/theme"
 import { cn } from "@renderer/lib/utils"
 
 /**
- * The Linggen Team mark. One component so the rail, the About card and anything
+ * The LinggenAI Teams mark. One component so the rail, the About card and anything
  * added later cannot drift onto different artwork.
  *
  * The mark ships in colour (one cut per theme, the brand gradient with a
@@ -39,7 +39,7 @@ export function BrandMark({
   return (
     <img
       src={src}
-      alt="Linggen Team"
+      alt="LinggenAI Teams"
       draggable={false}
       className={cn("shrink-0 select-none object-contain", className)}
     />

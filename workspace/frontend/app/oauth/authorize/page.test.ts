@@ -38,7 +38,7 @@ const button = (label: string) => [...host.querySelectorAll('button')].find((b) 
 
 it('names the app and the account, and returns to the app with the code on Allow', async () => {
   await act(async () => root.render(createElement(OAuthAuthorizePage)));
-  expect(host.textContent).toContain('Connect ChatGPT to Linggen Team');
+  expect(host.textContent).toContain('Connect ChatGPT to LinggenAI Teams');
   expect(host.textContent).toContain('tess@example.com');
   await act(async () => button('Allow').click());
   expect(mocks.approve).toHaveBeenCalledWith('id-token', expect.objectContaining({ client_id: 'oac_1', approve: true, state: 's' }));

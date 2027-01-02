@@ -428,8 +428,8 @@ function MembershipHome({
             className="flex items-center gap-2.5 rounded-md transition-transform hover:-translate-y-0.5 focus:outline-none"
             title={t('dashboard.backToHome')}
           >
-            <Image src="/logo-icon.png" alt="Linggen Team" width={26} height={26} />
-            <span className="text-lg font-extrabold tracking-tight">Linggen Team</span>
+            <Image src="/logo-icon.png" alt="LinggenAI Teams" width={26} height={26} />
+            <span className="text-lg font-extrabold tracking-tight">LinggenAI Teams</span>
           </a>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
@@ -580,7 +580,7 @@ function SignInGate({ signIn }: { signIn: () => Promise<void> }) {
       style={{ background: PAGE_BG }}
     >
       <div className="flex flex-col items-center gap-3">
-        <Image src="/logo-icon.png" alt="Linggen Team" width={44} height={44} />
+        <Image src="/logo-icon.png" alt="LinggenAI Teams" width={44} height={44} />
         <h1 className="text-2xl font-black tracking-tight">{t('auth.signInTitle')}</h1>
         <p className="text-neutral-600 text-sm text-center max-w-md">
           {t('auth.signInBody')}

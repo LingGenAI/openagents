@@ -199,12 +199,12 @@ function AuthCallback() {
       <div className="flex flex-col items-center gap-5">
         <img
           src="/logo-icon.png"
-          alt="Linggen Team"
+          alt="LinggenAI Teams"
           className="size-16 animate-[pulse_2s_ease-in-out_infinite] dark:hidden"
         />
         <img
           src="/logo-white.png"
-          alt="Linggen Team"
+          alt="LinggenAI Teams"
           className="size-16 animate-[pulse_2s_ease-in-out_infinite] hidden dark:block"
         />
         <div className="text-center">

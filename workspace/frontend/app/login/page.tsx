@@ -63,7 +63,7 @@ function BrandMark({ size = 56 }: { size?: number }) {
       <span aria-hidden className={`${s.ring} absolute -inset-1.5`} />
       <Image
         src="/logo-icon.png"
-        alt="Linggen Team"
+        alt="LinggenAI Teams"
         width={size}
         height={size}
         priority
@@ -85,7 +85,7 @@ function BrandPanel() {
     <section className="hidden lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:justify-between lg:self-stretch lg:py-4">
       <div className={`${s.rise} flex items-center gap-3.5`}>
         <BrandMark size={56} />
-        <span className="text-lg font-semibold tracking-tight">Linggen Team</span>
+        <span className="text-lg font-semibold tracking-tight">LinggenAI Teams</span>
       </div>
 
       <div className="max-w-xl">
@@ -361,7 +361,7 @@ function Login() {
         {/* mobile brand bar */}
         <div className={`${s.rise} flex items-center gap-3 lg:hidden`}>
           <BrandMark size={40} />
-          <span className="text-base font-semibold tracking-tight">Linggen Team</span>
+          <span className="text-base font-semibold tracking-tight">LinggenAI Teams</span>
         </div>
 
         <BrandPanel />

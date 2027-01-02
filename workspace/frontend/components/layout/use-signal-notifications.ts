@@ -95,7 +95,7 @@ export function useSignalNotifications() {
     for (const signal of toAlert) {
       const channel = signal.channelName;
       try {
-        const n = new Notification(signal.title || 'Linggen Team', {
+        const n = new Notification(signal.title || 'LinggenAI Teams', {
           body: signal.message || '',
           // One live notification per conversation: a repeat replaces it.
           tag: channel || signal.id,
