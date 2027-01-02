@@ -6,6 +6,8 @@ import {
   SidebarContent,
   SidebarRail,
 } from "@renderer/components/ui/sidebar"
+import { AccountChip } from "@renderer/components/layout/account-chip"
+import { useAccountStore } from "@renderer/store/account"
 import { NavComputer } from "./nav-computer"
 import { SidebarBrand } from "./sidebar-brand"
 import { SidebarStatus } from "./sidebar-status"
@@ -17,14 +19,16 @@ import { SidebarStatus } from "./sidebar-status"
  * sidebar — the web app brings its own — and switches with the tab bar across
  * its top instead (WorkspaceBar).
  *
- * At the bottom, this computer's state rather than an account: This Computer
- * works without one, and the workspace shows who is signed in itself.
+ * At the bottom, this computer's state, and — when an account is signed in —
+ * the account row with its sign-out button. This Computer works without an
+ * account, so the row only appears when there is one to sign out of.
  *
  * Collapsible to an icon rail; only the user collapses or widens it (see
  * store/sidebar.ts).
  */
 export function AppSidebar(): React.JSX.Element {
   const { t } = useTranslation()
+  const account = useAccountStore((s) => s.account)
   const toggle = t("nav.toggleSidebar")
   return (
     // No rule down its edge: the page beside it is an inset card that carries
@@ -34,6 +38,14 @@ export function AppSidebar(): React.JSX.Element {
       <SidebarContent>
         <NavComputer />
       </SidebarContent>
+      {account && (
+        <div
+          className="group-data-[collapsible=icon]:hidden border-t border-sidebar-border px-3 py-2"
+          data-testid="sidebar-account"
+        >
+          <AccountChip showLabel />
+        </div>
+      )}
       <SidebarStatus />
       <SidebarRail aria-label={toggle} title={toggle} />
     </Sidebar>

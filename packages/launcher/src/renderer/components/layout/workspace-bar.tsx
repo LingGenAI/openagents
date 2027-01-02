@@ -73,7 +73,7 @@ export function WorkspaceBar(): React.JSX.Element {
           <LauncherUpdateBanner />
           <CoreUpdateBanner />
         </div>
-        {onHome && <AccountChip />}
+        {signedIn && <AccountChip />}
       </div>
     </header>
   )

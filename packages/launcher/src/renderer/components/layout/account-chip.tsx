@@ -12,7 +12,7 @@ import { useAccountStore } from "@renderer/store/account"
  * to plain buttons: a popover from this bar would open under the Workspace
  * view.
  */
-export function AccountChip(): React.JSX.Element | null {
+export function AccountChip({ showLabel = false }: { showLabel?: boolean }): React.JSX.Element | null {
   const { t } = useTranslation()
   const account = useAccountStore((s) => s.account)
   const [confirming, setConfirming] = useState(false)
@@ -30,10 +30,18 @@ export function AccountChip(): React.JSX.Element | null {
       <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
         {(account.email[0] || "?").toUpperCase()}
       </span>
-      <span className="max-w-48 truncate text-sm text-muted-foreground" title={account.email}>{account.email}</span>
-      <Button variant="ghost" size="icon-xs" className="shrink-0" aria-label={t("account.signOut")} title={t("account.signOut")}
+      <span
+        className={showLabel
+          ? "min-w-0 flex-1 truncate text-sm text-muted-foreground"
+          : "max-w-48 truncate text-sm text-muted-foreground"}
+        title={account.email}
+      >
+        {account.email}
+      </span>
+      <Button variant="ghost" size={showLabel ? "sm" : "icon-xs"} className="shrink-0" aria-label={t("account.signOut")} title={t("account.signOut")}
         data-testid="account-sign-out" onClick={() => void signOut()}>
         <LogOut />
+        {showLabel && <span>{t("account.signOut")}</span>}
       </Button>
       <ConfirmDialog
         open={confirming}
