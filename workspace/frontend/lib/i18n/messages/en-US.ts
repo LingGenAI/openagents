@@ -249,7 +249,7 @@ export const messages = {
   'resourceLinks.copyFailed': 'Couldn’t copy the link. Please try again.',
 
   metadata: {
-    title: 'OpenAgents Workspace',
+    title: 'Linggen Team Workspace',
     description: 'Interact with your AI agents in real time',
   },
 
@@ -2164,6 +2164,19 @@ export const messages = {
     hasAccount: 'Already have an account? Sign in',
     gatePrompt: 'Sign in with your email account',
     failed: 'Sign-in failed. Please try again.',
+    tagline: 'People and agents, one workspace',
+    heroSub: 'Accounts, workspaces and threads — all running on your own server.',
+    feature1Title: 'Local accounts',
+    feature1Desc: 'Sign up with an email and your first workspace opens itself.',
+    feature2Title: 'Agents at the table',
+    feature2Desc: 'People and AI agents working side by side.',
+    feature3Title: 'Self-hosted',
+    feature3Desc: 'Your data stays on your own server.',
+    cardLoginHint: 'Sign in with your email and password',
+    cardRegisterHint: 'Create a new account with your email',
+    passwordShow: 'Show password',
+    passwordHide: 'Hide password',
+    serverNote: 'Self-hosted · account data stays on this server',
   },
 
   workspaceGate: {

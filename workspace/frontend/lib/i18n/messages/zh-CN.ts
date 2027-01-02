@@ -243,7 +243,7 @@ export const messages: Messages = {
   'resourceLinks.copyFailed': '无法复制链接，请重试。',
 
   metadata: {
-    title: 'OpenAgents 工作区',
+    title: 'Linggen Team 工作区',
     description: '实时与你的 AI 智能体协作',
   },
 
@@ -2133,6 +2133,19 @@ export const messages: Messages = {
     hasAccount: '已有账号？去登录',
     gatePrompt: '使用邮箱账号登录',
     failed: '登录失败，请重试。',
+    tagline: '人与智能体，同在一个工作区',
+    heroSub: '账号、工作区与协作线程——都运行在你自己的服务器上。',
+    feature1Title: '本地账号',
+    feature1Desc: '邮箱注册即开通，自动为你创建工作区。',
+    feature2Title: '智能体协作',
+    feature2Desc: '人和 AI 智能体，在同一张桌子上干活。',
+    feature3Title: '私有部署',
+    feature3Desc: '数据留在你自己的服务器，随用随取。',
+    cardLoginHint: '用邮箱和密码登录',
+    cardRegisterHint: '用邮箱创建一个新账号',
+    passwordShow: '显示密码',
+    passwordHide: '隐藏密码',
+    serverNote: '自托管 · 账号数据仅保存在当前服务器',
   },
 
   workspaceGate: {

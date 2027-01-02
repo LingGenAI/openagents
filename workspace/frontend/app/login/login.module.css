@@ -1,0 +1,173 @@
+/* Login page art direction: the deep navy-black field of the app icon, a slow
+   aurora, a fading technical grid and rising sparks behind a glass card. */
+
+.page {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(30, 58, 138, 0.35), transparent 60%),
+    #05080f;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.a1 {
+  width: 640px;
+  height: 640px;
+  left: -12%;
+  top: -22%;
+  background: radial-gradient(closest-side, rgba(30, 78, 140, 0.9), transparent 72%);
+  animation: drift1 26s ease-in-out infinite alternate;
+}
+
+.a2 {
+  width: 560px;
+  height: 560px;
+  right: -14%;
+  top: 4%;
+  background: radial-gradient(closest-side, rgba(14, 116, 144, 0.55), transparent 72%);
+  animation: drift2 32s ease-in-out infinite alternate;
+}
+
+.a3 {
+  width: 720px;
+  height: 720px;
+  left: 22%;
+  bottom: -38%;
+  background: radial-gradient(closest-side, rgba(67, 56, 202, 0.45), transparent 74%);
+  animation: drift3 38s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  to {
+    transform: translate3d(90px, 70px, 0) scale(1.12);
+  }
+}
+
+@keyframes drift2 {
+  to {
+    transform: translate3d(-80px, 60px, 0) scale(1.16);
+  }
+}
+
+@keyframes drift3 {
+  to {
+    transform: translate3d(40px, -70px, 0) scale(0.92);
+  }
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 38%, black 22%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 38%, black 22%, transparent 78%);
+  animation: gridShift 36s linear infinite;
+}
+
+@keyframes gridShift {
+  to {
+    background-position: 56px 56px, 56px 56px;
+  }
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #93c5fd;
+  box-shadow: 0 0 6px 1px rgba(147, 197, 253, 0.65);
+  opacity: 0;
+  animation: floatUp 14s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-140px);
+    opacity: 0;
+  }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 42%, rgba(2, 6, 16, 0.8) 100%);
+}
+
+.ring {
+  border-radius: 30%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0),
+    rgba(56, 189, 248, 0.9),
+    rgba(99, 102, 241, 0.95),
+    rgba(56, 189, 248, 0) 70%
+  );
+  filter: blur(6px);
+  opacity: 0.8;
+  animation: spin 7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 80px -24px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.rise {
+  animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .grid,
+  .spark,
+  .ring,
+  .rise {
+    animation: none !important;
+  }
+  .spark {
+    opacity: 0.4;
+  }
+}
